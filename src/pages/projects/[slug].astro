@@ -1,0 +1,58 @@
+---
+import Layout from '../../components/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({
+    params: { slug: p.slug },
+    props: { project: p },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+
+const fmt = (d: Date) =>
+  new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long' }).format(d);
+---
+
+<Layout title={project.data.title} description={project.data.description}>
+  <article>
+    <header class="article-head">
+      <div class="container">
+        <p class="eyebrow">{project.data.stack.join(' / ')}</p>
+        <h1 class="display" style="font-size:clamp(2rem,5vw,3.4rem);margin-top:16px;">
+          {project.data.title}
+        </h1>
+        <div class="meta-line mono">
+          <span>{fmt(project.data.pubDate)}</span>
+          {project.data.github && (
+            <a href={project.data.github} target="_blank" rel="noopener" style="color:var(--accent);">
+              GitHub ↗
+            </a>
+          )}
+          {project.data.demo && (
+            <a href={project.data.demo} target="_blank" rel="noopener" style="color:var(--accent);">
+              在线体验 ↗
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <section class="section" style="padding-top:24px;">
+      <div class="container">
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line);">
+          <a class="card-link" href="/projects">
+            ← 返回作品集
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

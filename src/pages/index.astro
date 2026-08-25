@@ -1,0 +1,209 @@
+---
+import Layout from '../components/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const featured = [
+  ...projects.filter((p) => p.data.featured),
+  ...projects.filter((p) => !p.data.featured),
+].slice(0, 2);
+
+const fmt = (d: Date) =>
+  new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long' }).format(d);
+
+const stack = [
+  ['TypeScript', '类型安全的前端与全栈主力语言'],
+  ['React / Vue', '组件化界面开发'],
+  ['Go', '后端服务与 API 设计'],
+  ['Rust (Tauri)', '高性能桌面应用'],
+  ['Node.js', '工具链与全栈胶水层'],
+  ['SQL', '关系型数据建模'],
+  ['Docker', '容器化部署'],
+  ['Git / CI', '版本控制与自动化流水线'],
+  ['LLM / Agent', '智能体编排与工具调用'],
+  ['GitHub Pages', '自动化内容发布'],
+  ['Markdown', '文档与知识管理'],
+  ['LaTeX', '学术排版与论文写作'],
+];
+---
+
+<Layout>
+  <!-- Hero -->
+  <section class="hero" data-hero>
+    <div class="container">
+      <p class="eyebrow" data-anim>Junming Zeng — Portfolio 2026</p>
+      <h1 class="display hero-title" data-anim>
+        曾俊铭<span class="dim">.</span>
+      </h1>
+      <p class="hero-sub" data-anim>
+        全栈开发者 / AI Agent 研究者，就读于安徽工业大学。把工程能力用在 AI
+        智能体与真实产品构建上。
+      </p>
+      <div class="hero-cta" data-anim>
+        <a class="btn btn--primary" href="/projects">
+          查看作品
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a class="btn btn--ghost" href="https://github.com/LeYu-awa" target="_blank" rel="noopener">
+          GitHub
+        </a>
+      </div>
+
+      <div class="hero-strip" data-anim>
+        <div>
+          <span class="k">Based in</span>
+          <span class="v">马鞍山 · 安徽</span>
+        </div>
+        <div>
+          <span class="k">Focus</span>
+          <span class="v">AI Agent · 全栈开发</span>
+        </div>
+        <div>
+          <span class="k">Education</span>
+          <span class="v">安徽工业大学</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="section" data-reveal>
+    <div class="container about-grid">
+      <div class="about-left">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title" style="margin-top:16px;">
+          你好，我是<br />曾俊铭
+        </h2>
+      </div>
+      <div>
+        <p>
+          我是一名<strong>全栈开发者</strong>，目前就读于<strong>安徽工业大学</strong>。研究方向聚焦
+          <strong>AI Agent</strong>：大语言模型驱动的智能体、多智能体协作与自动化工作流。
+        </p>
+        <p>
+          日常用 <strong>TypeScript / React</strong> 构建桌面与 Web 应用，用
+          <strong>Go</strong> 编写后端服务，也用 <strong>Rust（Tauri）</strong>
+          做高性能桌面端。代表作品是「花笺 Floral Notepaper」——
+          一个结合富文本编辑、Live2D 角色与协同能力的多端笔记应用。
+        </p>
+        <p>
+          相信「像管理代码一样管理知识与成果」。这个站点的论文库就跑在
+          <strong>GitHub Pages + LaTeX + GitHub Actions</strong>
+          的自动化流水线上：只管维护 LaTeX 源文件与元数据，编译、生成网页、部署全部自动完成。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选项目 -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="section-title">精选项目</h2>
+        <a class="card-link" href="/projects">
+          全部作品
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+      <div class="proj-grid">
+        {
+          featured.map((p) => (
+            <div data-reveal>
+              <ProjectCard
+                title={p.data.title}
+                meta={`${fmt(p.data.pubDate)} · ${p.data.stack[0] ?? ''}`}
+                description={p.data.description}
+                tags={p.data.tags}
+                href={`/projects/${p.slug}`}
+                github={p.data.github}
+                demo={p.data.demo}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术栈 -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="section-title">技术栈</h2>
+        <span class="num">Stack</span>
+      </div>
+      <div class="stack-grid">
+        {
+          stack.map(([name, desc]) => (
+            <div class="cell">
+              <div class="mono">{name}</div>
+              <div style="font-size:0.85rem;color:var(--text-soft);margin-top:6px;">
+                {desc}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新博客 -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="section-title">最新文章</h2>
+        <a class="card-link" href="/blog">
+          全部文章
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+      <div>
+        {
+          posts.slice(0, 3).map((p) => (
+            <a class="row" href={`/blog/${p.slug}`} style="color:inherit;">
+              <span class="row-meta">
+                {fmt(p.data.pubDate)}
+              </span>
+              <span>
+                <span class="row-title">{p.data.title}</span>
+                <span class="row-sub" style="display:block;">{p.data.description}</span>
+              </span>
+              <span class="row-arrow">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 CTA -->
+  <section class="section" data-reveal>
+    <div class="container footer-cta" style="padding-bottom:0;">
+      <p class="eyebrow">Contact</p>
+      <h2 style="margin-top:18px;">
+        有想法？<br />一起构建。
+      </h2>
+      <div class="hero-cta">
+        <a class="btn btn--primary" href="https://github.com/LeYu-awa" target="_blank" rel="noopener">
+          GitHub: LeYu-awa
+        </a>
+        <a class="btn btn--ghost" href="/resume">
+          查看简历
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

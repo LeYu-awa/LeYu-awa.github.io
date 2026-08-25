@@ -1,0 +1,54 @@
+---
+import Layout from '../../components/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const fmt = (d: Date) =>
+  new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long' }).format(d);
+---
+
+<Layout title="作品集" description="曾俊铭的作品集 —— 全栈开发与 AI Agent 项目">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Projects</p>
+      <h1>作品集</h1>
+      <p class="lead">
+        从桌面应用到 Web 服务，从 AI 智能体到自动化流水线。这里记录我构建过的完整产品。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container">
+      {
+        projects.length > 0 ? (
+          <div class="proj-grid">
+            {projects.map((p, i) => (
+              <div data-reveal style={i === 0 ? '' : undefined}>
+                <ProjectCard
+                  title={p.data.title}
+                  meta={`${fmt(p.data.pubDate)} · ${p.data.stack[0] ?? ''}`}
+                  description={p.data.description}
+                  tags={p.data.tags}
+                  href={`/projects/${p.slug}`}
+                  github={p.data.github}
+                  demo={p.data.demo}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="empty">
+            <span class="mono">No projects yet</span>
+            作品集正在建设中 —— 在 <code style="font-family:var(--font-mono);">src/content/projects/</code>{' '}
+            添加 Markdown 即可。
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

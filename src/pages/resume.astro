@@ -1,0 +1,121 @@
+---
+import Layout from '../components/Layout.astro';
+
+const skills = [
+  'TypeScript',
+  'React',
+  'Vue 3',
+  'Element Plus',
+  'Go',
+  'Rust / Tauri',
+  'Node.js',
+  'SQL',
+  'Docker',
+  'Git / GitHub Actions',
+  'LLM / AI Agent',
+  'LaTeX',
+];
+
+const stackDetails = [
+  ['前端', 'TypeScript · React · Vue 3 · Element Plus'],
+  ['后端', 'Go · Node.js · REST API'],
+  ['桌面', 'Tauri (Rust) · Electron 生态'],
+  ['数据', 'SQL 建模 · Supabase · 浏览器存储'],
+  ['工程化', 'Vite · Vitest · Git · GitHub Actions · Docker'],
+  ['AI', 'LLM 智能体 · 工具调用 · 多智能体协作'],
+];
+---
+
+<Layout title="简历" description="曾俊铭的简历 —— 全栈开发者 / AI Agent 研究者">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Resume</p>
+      <h1>简历</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="container" style="max-width:860px;">
+      <!-- 基本信息 -->
+      <div class="resume-section">
+        <h2>基本信息 / Profile</h2>
+        <div class="resume-grid">
+          <div class="resume-item">
+            <div class="ri-time">姓名</div>
+            <div class="ri-title">曾俊铭 Junming Zeng</div>
+          </div>
+          <div class="resume-item">
+            <div class="ri-time">身份</div>
+            <div class="ri-title">全栈开发者 / AI Agent 研究者</div>
+          </div>
+          <div class="resume-item">
+            <div class="ri-time">所在地</div>
+            <div class="ri-title">马鞍山 · 安徽</div>
+          </div>
+          <div class="resume-item">
+            <div class="ri-time">联系方式</div>
+            <div class="ri-title">
+              <a href="https://github.com/LeYu-awa" target="_blank" rel="noopener" style="color:var(--accent);">
+                github.com/LeYu-awa
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 教育背景 -->
+      <div class="resume-section">
+        <h2>教育背景 / Education</h2>
+        <div class="resume-item">
+          <div class="ri-time">Anhui University of Technology</div>
+          <div class="ri-title">安徽工业大学</div>
+          <div class="ri-sub">研究方向：AI Agent、全栈开发</div>
+        </div>
+      </div>
+
+      <!-- 技能 -->
+      <div class="resume-section">
+        <h2>技能 / Skills</h2>
+        <div class="skill-list">
+          {skills.map((s) => <span class="skill-item">{s}</span>)}
+        </div>
+      </div>
+
+      <!-- 技术方向 -->
+      <div class="resume-section">
+        <h2>技术方向 / Focus</h2>
+        <div class="resume-grid">
+          {
+            stackDetails.map(([k, v]) => (
+              <div class="resume-item">
+                <div class="ri-time">{k}</div>
+                <div class="ri-sub">{v}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- 作品 -->
+      <div class="resume-section">
+        <h2>代表作品 / Projects</h2>
+        <div class="resume-item">
+          <div class="ri-time">2026</div>
+          <div class="ri-title">花笺 Floral Notepaper</div>
+          <div class="ri-sub">React 19 + Tauri 2 桌面笔记应用：TipTap 富文本、Live2D 角色、Yjs 协同编辑</div>
+        </div>
+        <div class="resume-item">
+          <div class="ri-time">Personal</div>
+          <div class="ri-title">本个人网站</div>
+          <div class="ri-sub">Astro + GitHub Pages + GitHub Actions，论文库自动化发布流水线</div>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;">
+        <a class="btn btn--primary" href="https://github.com/LeYu-awa" target="_blank" rel="noopener">
+          GitHub 主页
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

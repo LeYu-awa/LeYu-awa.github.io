@@ -1,0 +1,56 @@
+---
+import Layout from '../components/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const pubs = (await getCollection('publications')).sort(
+  (a, b) => b.data.year - a.data.year
+);
+---
+
+<Layout title="论文" description="曾俊铭的论文与成果库 —— GitHub Pages + LaTeX + GitHub Actions 自动化发布">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Publications</p>
+      <h1>论文与成果</h1>
+      <p class="lead">
+        由 GitHub Pages + LaTeX + GitHub Actions 自动化流水线维护：源文件在
+        <code style="font-family:var(--font-mono);">src/content/publications/</code>，
+        编译、生成网页、部署全自动完成，每篇论文拥有稳定链接。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container">
+      {
+        pubs.length > 0 ? (
+          <div>
+            {pubs.map((p) => (
+              <div class="row">
+                <span class="row-meta">{p.data.year}</span>
+                <span>
+                  <span class="row-title">{p.data.title}</span>
+                  <span class="row-sub">
+                    {[p.data.venue, p.data.authors].filter(Boolean).join(' · ')}
+                  </span>
+                </span>
+                <span class="row-arrow">→</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="empty">
+            <span class="mono">No publications yet</span>
+            <p>
+              论文成果正在整理中。添加方式：在{' '}
+              <code style="font-family:var(--font-mono);">src/content/publications/</code>{' '}
+              创建 Markdown 卡片（标题 / 作者 / 年份 / 摘要），把 PDF 放到{' '}
+              <code style="font-family:var(--font-mono);">public/files/</code>{' '}
+              即可，其余交给自动化流水线。
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

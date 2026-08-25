@@ -1,0 +1,49 @@
+---
+import Layout from '../../components/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const fmt = (d: Date) =>
+  new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+---
+
+<Layout title="博客" description="曾俊铭的技术博客 —— 记录学习、踩坑与工程实践">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Blog</p>
+      <h1>技术博客</h1>
+      <p class="lead">
+        记录学习过程、工程踩坑与思考。用 Markdown 写作，用自动化发布。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container">
+      {
+        posts.length > 0 ? (
+          <div>
+            {posts.map((p) => (
+              <a class="row" href={`/blog/${p.slug}`} style="color:inherit;">
+                <span class="row-meta">{fmt(p.data.pubDate)}</span>
+                <span>
+                  <span class="row-title">{p.data.title}</span>
+                  <span class="row-sub" style="display:block;">{p.data.description}</span>
+                </span>
+                <span class="row-arrow">→</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="empty">
+            <span class="mono">No posts yet</span>
+            第一篇博客即将到来。
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>
